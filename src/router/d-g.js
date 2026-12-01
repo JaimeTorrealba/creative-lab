@@ -95,6 +95,11 @@ const d_g_routes = [
     tags: [TAGS.NOC]
   },
   {
+    name: 'FlowShield',
+    basedOn: 'https://pmnd.rs/blog/creating-flow-shield/',
+    tags: [TAGS.FRAGMENT]
+  },
+  {
     name: 'FollowPath',
     basedOn: 'https://youtu.be/NH4rSzHLCp4',
     tags: [TAGS.GEOMETRY]

@@ -309,3 +309,9 @@
    use tweakpane, this needs to be realtime,
 
 2. [@ProgressiveRadiosity.mp4](file:///C:/Users/Jaime/Downloads/ProgressiveRadiosity.mp4) thumbnail
+
+## Flow Shield demo (pmndrs R3F sci-fi shield blog) — 2026-12-01 10:00
+
+1. Can you create a new demo based on: https://pmnd.rs/blog/creating-flow-shield/
+
+2. [@FlowShield.mp4](file:///C:/Users/Jaime/Downloads/FlowShield.mp4) thumnail
