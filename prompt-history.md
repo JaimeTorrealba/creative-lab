@@ -315,3 +315,17 @@
 1. Can you create a new demo based on: https://pmnd.rs/blog/creating-flow-shield/
 
 2. [@FlowShield.mp4](file:///C:/Users/Jaime/Downloads/FlowShield.mp4) thumnail
+
+## GPU Gems 2 ch.40 Canny edge detector demo — 2026-12-01 12:00
+
+1. https://developer.nvidia.com/gpugems/gpugems2/part-v-image-oriented-computing/chapter-40-computer-vision-gpu
+
+   Can you create a new demo in which the user upload an image and we provide only the (Canny Edge Detector) (extracted from this chapter)
+
+2. did you use the algorithm on the book? can it be improved?
+
+3. what is better for performance, is working well but is slow
+
+4. yes let's apply the 1 and 2
+
+5. [@cannyedgedetector.mp4](file:///C:/Users/Jaime/Downloads/cannyedgedetector.mp4)  Thumbnail

@@ -67,6 +67,12 @@ const a_c_routes = [
     tags: [TAGS.CONTROLS]
   },
   {
+    name: 'CannyEdgeDetector',
+    basedOn:
+      'https://developer.nvidia.com/gpugems/gpugems2/part-v-image-oriented-computing/chapter-40-computer-vision-gpu',
+    tags: [TAGS.GPU_GEMS, TAGS.IMAGE_FX]
+  },
+  {
     name: 'Carousel3D',
     tags: [TAGS.BASIC, TAGS.HTML]
   },

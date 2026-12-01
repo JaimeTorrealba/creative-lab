@@ -331,3 +331,13 @@ number without running it at the default resolution.
 **Lesson:** a convergence criterion must be invariant to the discretisation, here the total unshot
 energy as a fraction of the emitted energy. Before committing a tolerance or stop value, run a
 cheap CPU reference at the default settings and print where it actually stops.
+
+## 2026-12-01 — Implied a demo was fully from the paper when two passes were my own choice (CannyEdgeDetector)
+
+The fetch of GPU Gems 2 ch.40 only got the non-max-suppression listing. The blur weights and the
+gradient formula are images on that page and never came through. I used a σ-driven Gaussian and
+Sobel, then said the passes "follow the chapter's pipeline" without saying which parts were
+verbatim and which I filled in. The user had to ask whether the book's algorithm was used.
+
+**Lesson:** when porting from a paper, report each stage as either taken from the source
+(name the listing or equation) or my own choice, and say what the fetch could not get.
