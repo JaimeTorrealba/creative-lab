@@ -135,6 +135,11 @@ const o_s_routes = [
     tags: [TAGS.BASIC]
   },
   {
+    name: 'ScissorsTechCache',
+    basedOn: 'https://threejs.org/docs/#WebGLRenderer.setScissor',
+    tags: [TAGS.BASIC]
+  },
+  {
     name: 'SelectableGrid',
     basedOn: 'https://youtu.be/oQbfy8QP8Lc?si=mIsjZpQHHS5WFNUG',
     tags: [TAGS.BASIC]

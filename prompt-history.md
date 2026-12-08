@@ -337,3 +337,29 @@
 2. all good BUT I don't want to use those images, not sure about the licenses, can you explore my current images and use the most adecuated
 
 3. [@Relighting-images.mp4](file:///C:/Users/Jaime/Downloads/Relighting-images.mp4)  thumbnail
+
+4. Does this technique create their normals and depth images?
+
+## Scissor-test tile cache demo — 2026-12-08 20:05
+
+1. Let's create a new demo: Scissors tech cache
+
+   The idea is simple using cache in spesific part of the app and only update what is in motion:
+
+   1) Create a very simple scene, with a #111 background colour, a rotating sphere with the earth textures on the middle a grid helper, we can put some starts using <stars> component from cientos
+
+   2) We need to divide the scene in grid we will use scissors test to cache the cells of the scene that are not in motion, bascially no rerender all the scene but only the ceels in motion.
+
+   3) on the tweakpane you can add a dbuge for the cells, an any other parameter you find adecuated, but is very important to add a debug motion, that show the cells being render (on green) and the cells in cache (on red).
+
+## Aura WebGPU fire demo (LinkedIn technical breakdown) — 2026-12-08 19:40
+
+1. Create a new demo based on: https://www.linkedin.com/pulse/aura-webgpu-technical-breakdown-hardik-bhansali--uwgwc/
+
+   Use a model that is on this current project
+
+2. [@ScissorTestCache.mp4](file:///C:/Users/Jaime/Downloads/ScissorTestCache.mp4) Thumbnail
+
+2. It works, but is very very slow, how can we improve the fps?
+
+3. [@aura.mp4](file:///C:/Users/Jaime/Downloads/aura.mp4) Aura thumnail

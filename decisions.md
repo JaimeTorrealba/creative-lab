@@ -3,3 +3,8 @@
 
 ### Which performance fixes to apply
 **Answer:** 1 and 2: only rerun the detector when the image, σ or threshold changes, and cap the processing resolution with a pane option (1024 / 2048 / full)
+
+## It works, but is very very slow, how can we improve the fps? (Aura) — 2026-12-08 20:30
+
+### Which FPS fixes to apply
+**Answer:** Ask for the fast GPU (powerPreference 'high-performance'), Cap DPR + no MSAA, Depth-only pre-pass

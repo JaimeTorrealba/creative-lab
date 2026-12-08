@@ -20,6 +20,12 @@ const a_c_routes = [
     tags: [TAGS.NOC]
   },
   {
+    name: 'Aura',
+    basedOn:
+      'https://www.linkedin.com/pulse/aura-webgpu-technical-breakdown-hardik-bhansali--uwgwc/',
+    tags: [TAGS.WEBGPU, TAGS.RAYMARCH, TAGS.VOLUMETRICS, TAGS.PARTICLES]
+  },
+  {
     name: 'Avatar',
     basedOn: 'https://readyplayer.me/',
     tags: [TAGS.BASIC]

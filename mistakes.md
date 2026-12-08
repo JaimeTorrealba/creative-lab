@@ -351,3 +351,44 @@ The user didn't want images with unclear licences in the project.
 **Lesson:** when a demo needs images, use assets already in `public/` first. Only bring in outside
 images when nothing fits, and say where they come from and what licence they have before
 copying them.
+
+## 2026-12-08 — Spreading a palette into params collided with a scalar key (Aura)
+
+`params` spread `...PALETTES.Ember` (which had a `smoke` colour) and then declared `smoke: 0.6`
+for the smoke amount. The later key silently won, so the palette's smoke colour was lost and the
+colour uniform would have been built from a number. Caught on re-read, before it ran.
+
+**Lesson:** when spreading one object into another, check the two key sets for overlap. Give
+colour keys a suffix (`smokeColor`) when a scalar of the same concept exists.
+
+## 2026-12-08 — Picked noise scale without comparing it to the body size (Aura)
+
+The first flame-reach noise was sampled at 0.55 per metre (base features of about 0.45–1.8 m) on
+a 2 m character. Whole surfaces (the shield) shared one reach value and burned as flat,
+uniformly lit sheets instead of tongues. Rendering a headless frame showed it at once. Going to a
+vertically stretched `vec3(2.2, 0.9, 2.2)` scale fixed it.
+
+**Lesson:** pick a procedural noise frequency from the size of the feature it has to make (a
+flame tongue is ~10–20 cm wide), not as a free constant. Render a frame before tuning anything
+else.
+
+## 2026-12-08 — Stopping a raymarch at coarse proxy SDF < 0 cut hard holes (Aura)
+
+Ending the fire ray where the bone-box SDF went negative left dark rectangles around thin props.
+The sword's box is much wider than the blade. Occlusion should come from the real mesh: a
+half-res depth pre-pass, with fire only faded inside the proxies.
+
+**Lesson:** use proxies for *shape* (where fire grows), not for *visibility*. Visibility must
+come from the geometry the viewer actually sees.
+
+## 2026-12-08 — Read a CPU-bound timing as GPU cost (Aura FPS)
+
+I timed passes in Deno by batching N submits and doing one readback, then called the result "GPU
+time". I told the user the body depth pre-pass cost ~4 ms because it fully shaded the body, and
+recommended a depth-only material for it. After applying that, the pass barely changed. Timing
+the submit alone showed ~3.4 ms of *CPU* per `render()` of the 14 skinned meshes, whichever
+material was used. Shading was never the cost.
+
+**Lesson:** a batched submit+readback measures max(CPU submit, GPU execution). Before
+attributing time to shading or resolution, also time the submit loop without waiting. If the two
+numbers match, the pass is CPU-bound, and pixel-side fixes won't help it.
