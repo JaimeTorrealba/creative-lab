@@ -114,6 +114,12 @@ const o_s_routes = [
     tags: [TAGS.RAYTRACE, TAGS.WEBGPU]
   },
   {
+    name: 'RelightingImages',
+    basedOn:
+      'https://tympanus.net/codrops/2026/08/19/relighting-images-with-depth-maps-and-three-js/',
+    tags: [TAGS.IMAGE_FX, TAGS.FRAGMENT]
+  },
+  {
     name: 'Ribbon',
     basedOn: 'https://www.youtube.com/watch?v=87J8EhKMH6c',
     tags: [TAGS.GEOMETRY]

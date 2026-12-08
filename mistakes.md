@@ -341,3 +341,13 @@ verbatim and which I filled in. The user had to ask whether the book's algorithm
 
 **Lesson:** when porting from a paper, report each stage as either taken from the source
 (name the listing or equation) or my own choice, and say what the fetch could not get.
+
+## 2026-12-08 — Copied a tutorial repo's images without checking their licence (RelightingImages)
+
+I downloaded the six photos and depth maps from the article's GitHub repo into `public/` because
+the README said MIT. The repo has no LICENSE file, and the photos' own source is never stated.
+The user didn't want images with unclear licences in the project.
+
+**Lesson:** when a demo needs images, use assets already in `public/` first. Only bring in outside
+images when nothing fits, and say where they come from and what licence they have before
+copying them.

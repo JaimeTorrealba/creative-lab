@@ -329,3 +329,11 @@
 4. yes let's apply the 1 and 2
 
 5. [@cannyedgedetector.mp4](file:///C:/Users/Jaime/Downloads/cannyedgedetector.mp4)  Thumbnail
+
+## Relighting images with depth maps demo (Codrops) — 2026-12-08 19:35
+
+1. Create a new demo based on: https://tympanus.net/codrops/2026/08/19/relighting-images-with-depth-maps-and-three-js/
+
+2. all good BUT I don't want to use those images, not sure about the licenses, can you explore my current images and use the most adecuated
+
+3. [@Relighting-images.mp4](file:///C:/Users/Jaime/Downloads/Relighting-images.mp4)  thumbnail
