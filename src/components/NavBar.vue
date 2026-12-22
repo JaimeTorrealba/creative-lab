@@ -59,11 +59,11 @@ onMounted(() => {
 })
 </script>
 <template>
-  <nav class="sticky-bar has-background-light" role="navigation" aria-label="main navigation">
+  <nav class="top-bar" role="navigation" aria-label="main navigation">
     <div class="bar-inner px-4">
       <div class="search-row">
         <input
-          class="input is-medium search-input"
+          class="input search-input"
           type="text"
           id="search"
           name="search"
@@ -71,7 +71,7 @@ onMounted(() => {
           v-model="search"
         />
         <button
-          class="button is-medium filters-toggle"
+          class="button filters-toggle"
           :class="activeFilterCount > 0 ? 'is-info' : ''"
           type="button"
           aria-controls="tag-filters"
@@ -84,62 +84,60 @@ onMounted(() => {
           </span>
         </button>
       </div>
-      <div
-        id="tag-filters"
-        class="tags-row"
-        :class="{ 'is-collapsed': !showFilters }"
-        v-if="availableTags.size > 0"
+    </div>
+    <div
+      id="tag-filters"
+      class="tags-row px-4"
+      v-if="showFilters && availableTags.size > 0"
+    >
+      <span
+        v-for="(tag, index) in availableTags"
+        :key="tag"
+        class="tag is-medium is-clickable tag-badge"
+        :style="{ '--tag-index': index }"
+        :class="activeTags.has(tag) ? 'is-info' : 'is-dark'"
+        @click="toggleTag(tag)"
       >
-        <span
-          v-for="tag in availableTags"
-          :key="tag"
-          class="tag is-medium is-clickable tag-badge"
-          :class="activeTags.has(tag) ? 'is-info' : 'is-dark'"
-          @click="toggleTag(tag)"
-        >
-          {{ tag }}
-        </span>
-        <span
-          class="tag is-medium is-clickable tag-badge"
-          :class="showUntagged ? 'is-warning' : 'is-dark'"
-          @click="toggleUntagged"
-        >
-          Untagged
-        </span>
-      </div>
+        {{ tag }}
+      </span>
+      <span
+        class="tag is-medium is-clickable tag-badge"
+        :class="showUntagged ? 'is-warning' : 'is-dark'"
+        :style="{ '--tag-index': availableTags.size }"
+        @click="toggleUntagged"
+      >
+        Untagged
+      </span>
     </div>
   </nav>
 </template>
 <style scoped>
-.sticky-bar {
-  position: sticky;
+.top-bar {
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
-  border-bottom: 1px solid #e8e8e8;
+  background: linear-gradient(to bottom, rgba(10, 10, 14, 0.92), rgba(10, 10, 14, 0.55));
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .bar-inner {
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  justify-content: center;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
 }
 
 .search-row {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  flex-shrink: 0;
 }
 
 .search-input {
-  flex-shrink: 0;
-  width: 220px;
-}
-
-.filters-toggle {
-  display: none;
+  width: 260px;
 }
 
 .tags-row {
@@ -147,6 +145,10 @@ onMounted(() => {
   flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
+  justify-content: center;
+  max-height: 50vh;
+  overflow-y: auto;
+  padding-bottom: 0.75rem;
 }
 
 .tag-badge {
@@ -154,12 +156,34 @@ onMounted(() => {
   user-select: none;
 }
 
-@media screen and (max-width: 768px) {
-  .bar-inner {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
+@media (prefers-reduced-motion: no-preference) {
+  .tags-row {
+    animation: tags-row-open 260ms cubic-bezier(0.22, 1, 0.36, 1);
   }
+
+  .tag-badge {
+    animation: tag-badge-open 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(min(var(--tag-index, 0), 24) * 12ms + 60ms);
+  }
+}
+
+@keyframes tags-row-open {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes tag-badge-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media screen and (max-width: 768px) {
   .search-row {
     width: 100%;
   }
@@ -167,17 +191,6 @@ onMounted(() => {
     flex: 1 1 auto;
     width: auto;
     min-width: 0;
-  }
-  .filters-toggle {
-    display: inline-flex;
-    flex-shrink: 0;
-  }
-  .tags-row {
-    max-height: 50vh;
-    overflow-y: auto;
-  }
-  .tags-row.is-collapsed {
-    display: none;
   }
 }
 </style>

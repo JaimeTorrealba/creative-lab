@@ -1,5 +1,7 @@
 <script setup>
-const imgSize = 42
+defineProps({
+  imgSize: { type: Number, default: 42 }
+})
 </script>
 <template>
   <div class="is-flex is-flex-wrap-wrap is-align-items-center is-justify-content-center">

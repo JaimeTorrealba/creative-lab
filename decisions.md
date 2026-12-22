@@ -8,3 +8,8 @@
 
 ### Which FPS fixes to apply
 **Answer:** Ask for the fast GPU (powerPreference 'high-performance'), Cap DPR + no MSAA, Depth-only pre-pass
+
+## We got a UX problem, filtering "fire"/"logo" repeats the element infinitely in its column — 2026-12-22 12:00
+
+### How to stop small result sets repeating in the drift wall
+**Answer:** Still layout for small results: when the results can't fill the screen, show each card once, centred, in balanced rows, keeping tilt/parallax/hover lift and only stopping the drift, with a fade between modes

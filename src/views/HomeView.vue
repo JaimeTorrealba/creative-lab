@@ -1,92 +1,69 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import Cards from '@/components/TheCard.vue'
-import RRSS from '@/components/RRSS.vue'
-import { BLACK_LIST_PATHS } from '../utils'
+import DriftWall from '@/components/drift-wall/DriftWall.vue'
 import NavBar from '../components/NavBar.vue'
+import FooterBar from '../components/FooterBar.vue'
+import { BLACK_LIST_PATHS } from '../utils'
 
 const router = useRouter()
-const data = ref()
-const allRoutes = computed(() => router.options.routes)
-const filteredRoutes = allRoutes.value.filter((route) => !BLACK_LIST_PATHS.includes(route.path))
-data.value = filteredRoutes
-const demoCount = filteredRoutes.length
+const totalDemoCount = router.options.routes.filter(
+  (route) => !BLACK_LIST_PATHS.includes(route.path)
+).length
+
+const filteredRoutes = ref([])
 
 const updateSearch = (value) => {
-  data.value = value
+  filteredRoutes.value = value
 }
+
+const toWallItem = (route) => ({
+  id: route.path,
+  to: route.path,
+  title: route.name,
+  image: route.meta.img
+})
+
+const wallItems = computed(() => filteredRoutes.value.map(toWallItem))
 </script>
 <template>
-  <h1 class="has-text-centered has-text-light is-size-1 is-size-3-mobile pt-6">
-    Welcome to my creative lab
-  </h1>
-  <h2 class="is-size-4 is-size-5-mobile has-text-centered py-4 has-text-light">Currently <span class="has-text-success">
-    {{ demoCount }}
-  </span>
-   demos</h2>
-  <h3 class="is-size-4 is-size-5-mobile has-text-centered py-4 max_subtitle_size has-text-light">
-    All the code is free, take what you like, and if you have questions please contact me, also you
-    can give me a github start if this repo have help you :D
-  </h3>
-  <section class="is-flex is-justify-content-center pb-6">
-    <RRSS />
-  </section>
-  <div>
-    <NavBar @searchResult="(value) => updateSearch(value)" />
-    <!-- BODY -->
-    <div class="masonry py-4">
-      <div class="cell" v-for="route in data" :key="route.path">
-        <Cards :data="route" />
-      </div>
-    </div>
-  </div>
+  <NavBar @searchResult="updateSearch" />
+  <div class="dot-background" aria-hidden="true" />
+  <main class="wall">
+    <DriftWall
+      v-if="wallItems.length"
+      :items="wallItems"
+      :tile-width="320"
+      :tile-height="213"
+      :max-columns="5"
+      :vertical-inset="110"
+      :speed="22"
+      :parallax="0.2"
+      :dim="1"
+    />
+    <p v-else class="empty-message has-text-centered is-size-5">No demos match your search</p>
+  </main>
+  <FooterBar :result-count="filteredRoutes.length" :total-count="totalDemoCount" />
 </template>
 <style scoped>
-h1,
-h2,
-h3,
-p,
-li,
-a,
-.router-link-active {
+.dot-background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-color: #0a0a0e;
+  background-image: radial-gradient(circle, #34364a 1.2px, transparent 1.2px);
+  background-size: 15px 15px;
+  opacity: 0.8;
+}
+
+.wall {
+  position: fixed;
+  inset: 0;
+  padding-inline: clamp(0.75rem, 2.5vw, 2.5rem);
+}
+
+.empty-message {
+  padding-top: 40vh;
   color: #f7f7f7;
-}
-h1,
-h2,
-h3 {
-  padding-inline: 1rem;
-}
-.max_subtitle_size {
-  max-width: 70ch;
-  margin: auto;
-}
-
-.masonry {
-  padding-inline: 1rem;
-  column-gap: var(--masonry-gap, 1.5rem);
-  column-count: 6;
-  @media screen and (max-width: 1696px) {
-    column-count: 5;
-  }
-  @media screen and (max-width: 1440px) {
-    column-count: 4;
-  }
-  @media screen and (max-width: 1024px) {
-    column-count: 3;
-  }
-  @media screen and (max-width: 768px) {
-    column-count: 2;
-  }
-  @media screen and (max-width: 480px) {
-    column-count: 1;
-  }
-}
-
-.masonry > .cell {
-  break-inside: avoid;
-  margin-bottom: var(--masonry-gap, 1.5rem);
-  width: 100%;
-  max-width: 350px;
 }
 </style>

@@ -392,3 +392,35 @@ material was used. Shading was never the cost.
 **Lesson:** a batched submit+readback measures max(CPU submit, GPU execution). Before
 attributing time to shading or resolution, also time the submit loop without waiting. If the two
 numbers match, the pass is CPU-bound, and pixel-side fixes won't help it.
+
+## 2026-12-22 — Merged two bars into one when the prompt described two (home navbar)
+
+The prompt said "our searchbar is going to be our navbar" and then "we will create a navbar
+that will contain ... the number of demos, and ... my RRSS". I put everything into the single
+top bar. The second "create a navbar" was meant to be a footer. That a *new* bar was being
+created, alongside one that already existed, was the clue.
+
+**Lesson:** if a prompt creates a second bar or container next to one it has just defined, treat
+it as a separate element. When its position isn't stated, ask instead of merging the two.
+
+## 2026-12-22 — Called video.play() before Vue had applied the new src (DriftWallTile)
+
+The visibility callback set `mediaSrc.value` and called `video.play()` in the same tick. Vue
+patches DOM attributes on its next update, so `play()` ran on a `<video>` with no source and
+rejected. I caught that rejection silently. With `preload="none"` and no `autoplay`, nothing
+loaded the video once the src arrived, so every thumbnail stayed blank.
+
+**Lesson:** after changing a reactive value that drives a DOM attribute, `await nextTick()`
+before calling element methods that depend on it. Don't silently swallow `play()` rejections
+while developing; they hid the bug.
+
+## 2026-12-22 — Handed over a stripped WebGL port without running it once (MagicRings background)
+
+I cut vue-bits MagicRings from 1,078 lines down to a ripple-only port. I rewrote all its shaders
+and handed it over without compiling them or rendering a single frame. There was no GLSL
+validator, and I didn't ask to open Chrome. The user reported it "not working well" and asked
+for a revert.
+
+**Lesson:** a shader rewrite isn't done until it has rendered. Before handing one over, ask to
+run it in the browser, or render it headlessly. At minimum, port it 1:1 first, check that it
+draws, and only then strip features.

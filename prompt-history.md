@@ -363,3 +363,70 @@
 2. It works, but is very very slow, how can we improve the fps?
 
 3. [@aura.mp4](file:///C:/Users/Jaime/Downloads/aura.mp4) Aura thumnail
+
+## Home page drift wall + fixed top navbar redesign — 2026-12-22 10:00
+
+1. Let's try sonmething new, we got a grid masonry for this repo, can we try this component: https://vue-bits.dev/components/drift-wall
+
+   Maintaining the same filter and search inputs
+
+2. let's re-arrange some elements, our searchbar is going to be our navbar (put it at the top of the page, it remains at the top always as if fix position)
+
+   we will create a navbar that will contain at the left the nuumber of demos, and at the right my RRSS.
+
+   Let's get rid all of the text.
+
+   The driff wall ocupy all the screen
+
+   The items on the drift-wall are way to dark diffictul to see anything fix it please
+
+3. let's reduce the parallax effect, pause on hover,, reduce the speed, and increase the size ofd the card while also reducing the number of columns
+
+4. LOL the number of demos and the RRSS are in a footer
+
+5. maximum 4 columns, increase the size card a little, we need a small padding in both sizes left and right.
+
+   are you taking into account responsiveness?
+
+6. Why my images are not loading?
+
+7. open the chrome instance, can we make sure the drift wall is a little more centered, it look like is leaning to the right
+
+   Also in big screen let's add 5 column max with a little less size on the cards
+
+8. let's add animation to the transition between when you open the filters (only open close animation is not necvessary)
+
+9. Let's center the filter chips
+
+10. no pauseOnHover
+
+11. lastly we got a strong white colour on the navbar, can we have something more sutil? like a gradient or somthing
+
+12. Close the chrome instance
+
+13. We got a UX problem, if I filter for example for "fire" or "logo" the element get repeated on that column, infinetly this look bad. how would you solve that?
+
+14. ok I like your idea go
+
+15. I got something, are we always showing 5 columns no matter what screen width? can we dinamically adjust this number depending on the screen width? we stablish that a max 5 for biggest screen works well, but for mobile only 1 or 2 column is the desired
+
+16. Let's try adding this as a background: https://vue-bits.dev/c/backgrounds/magic-rings
+
+    Ripple preset, speed 0.2, ring count 3, base radius 0.5, glow 0.55, line thickness 1px, no mouse interaction whatsoever, no parallax nothing
+
+17. ok revert that last bg change please is not working well
+
+18. let's try with this:
+
+    Let's try adding this as a background:
+
+    background-color: #E5E5F7;
+    opacity: 0.8;
+    background-image: radial-gradient(circle, #444CF7 1.2px, transparent 1.2px);
+    background-size: 15px 15px;
+
+    adjust the colours to match our current bg
+
+19. Can we make our cards no transparent?
+
+20. unmm but the cards items on my driff-wall get very transparent when they are at the very top (when they are in view they look good)
